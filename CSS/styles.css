@@ -1,0 +1,246 @@
+/* ========================================
+   1. CSS Reset
+   ======================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ========================================
+   2. CSS Variables
+   ======================================== */
+:root {
+  --clr-background: #F2F2F2;
+  --clr-sedans: #E38826;
+  --clr-suvs: #006970;
+  --clr-luxury: #004241;
+  --clr-heading: #FFFFFF;
+  --clr-body: rgba(255, 255, 255, 0.75);
+  --clr-button-bg: #F2F2F2;
+
+  --ff-heading: 'Big Shoulders Display', cursive;
+  --ff-body: 'Lexend Deca', sans-serif;
+
+  --fs-heading: clamp(1.75rem, 2.5vw + 0.5rem, 2.5rem);
+  --fs-body: 0.9375rem;
+
+  --radius-card: 0.75rem;
+  --radius-button: 9999px;
+
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  --shadow-card: 0 4px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* ========================================
+   3. Base Styles
+   ======================================== */
+body {
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  color: var(--clr-body);
+  background-color: var(--clr-background);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8) var(--space-4);
+  line-height: 1.7;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  text-decoration: none;
+}
+
+/* ========================================
+   4. Typography
+   ======================================== */
+.card__title {
+  font-family: var(--ff-heading);
+  font-size: var(--fs-heading);
+  color: var(--clr-heading);
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+.card__description {
+  color: var(--clr-body);
+  line-height: 1.7;
+}
+
+/* ========================================
+   5. Layout
+   ======================================== */
+.card-component {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 340px;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+/* ========================================
+   6. Card Component
+   ======================================== */
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-8);
+}
+
+.card__icon {
+  margin-bottom: var(--space-10);
+  width: 64px;
+  height: 40px;
+}
+
+.card__title {
+  margin-bottom: var(--space-6);
+}
+
+.card__description {
+  margin-bottom: var(--space-6);
+  flex-grow: 1;
+}
+
+.card--sedans {
+  background-color: var(--clr-sedans);
+}
+
+.card--suvs {
+  background-color: var(--clr-suvs);
+}
+
+.card--luxury {
+  background-color: var(--clr-luxury);
+}
+
+/* ========================================
+   7. Buttons
+   ======================================== */
+.card__button {
+  display: inline-block;
+  background-color: var(--clr-button-bg);
+  text-decoration: none;
+  padding: 0.75rem 2rem;
+  border: 2px solid transparent;
+  border-radius: var(--radius-button);
+  cursor: pointer;
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  font-weight: 400;
+  line-height: 1;
+  align-self: flex-start;
+  margin-top: auto;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.2s ease;
+}
+
+.card--sedans .card__button {
+  color: var(--clr-sedans);
+}
+
+.card--suvs .card__button {
+  color: var(--clr-suvs);
+}
+
+.card--luxury .card__button {
+  color: var(--clr-luxury);
+}
+
+.card__button:hover {
+  background-color: transparent;
+  color: var(--clr-heading);
+  border-color: var(--clr-heading);
+}
+
+.card__button:active {
+  transform: scale(0.97);
+}
+
+.card__button:focus-visible {
+  outline: 2px solid var(--clr-heading);
+  outline-offset: 3px;
+}
+
+/* ========================================
+   8. Utilities
+   ======================================== */
+.attribution {
+  margin-top: var(--space-8);
+  font-size: 0.6875rem;
+  text-align: center;
+  color: #555;
+}
+
+.attribution a {
+  color: hsl(228, 45%, 44%);
+  text-decoration: underline;
+}
+
+.attribution a:hover {
+  text-decoration: none;
+}
+
+/* ========================================
+   9. Media Queries
+   ======================================== */
+
+/* Tablet: 768px and above */
+@media (min-width: 768px) {
+  body {
+    padding: var(--space-12) var(--space-8);
+  }
+
+  .card-component {
+    max-width: 600px;
+  }
+
+  .card {
+    padding: var(--space-12);
+  }
+
+  .card__icon {
+    margin-bottom: var(--space-12);
+  }
+
+  .card__title {
+    margin-bottom: var(--space-8);
+  }
+
+  .card__button {
+    padding: 0.875rem 2.5rem;
+  }
+}
+
+/* Desktop: 1024px and above */
+@media (min-width: 1024px) {
+  .card-component {
+    flex-direction: row;
+    max-width: 920px;
+  }
+
+  .card {
+    width: 33.333%;
+    min-height: 500px;
+  }
+
+  .card__description {
+    margin-bottom: var(--space-10);
+  }
+}
